@@ -15,6 +15,7 @@
     line-height: 1.55;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
+    padding-top: 60px; /* Prevent sticky header from covering first section */
   }
   :root {
     --bg: #f7f5f0;
@@ -104,27 +105,30 @@
     position: sticky;
     top: 0;
     z-index: 120;
-    background: rgba(247, 245, 240, 0.92);
+    background: rgba(247, 245, 240, 0.94);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
+    height: 60px;
   }
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 56px;
+    height: 100%;
+    padding: 0 10px;
     flex-wrap: nowrap;
+    width: 100%;
   }
-  .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); text-decoration: none; }
+  .logo { font-size: 19px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); text-decoration: none; flex-shrink: 0; min-width: 0; }
   .logo span { color: var(--accent); }
 
   /* Hide search/filter on mobile; available in nav drawer */
   .header-center { display: none; }
 
-  .header-right { display: flex; align-items: center; gap: 8px; }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .cart-badge {
-    position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; background: var(--danger);
-    color: #fff; font-size: 11px; font-weight: 800; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; background: var(--danger);
+    color: #fff; font-size: 10px; font-weight: 800; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   }
 
   /* Nav Drawer (mobile menu + search) */
@@ -390,8 +394,8 @@
     .newsletter { padding: 26px 16px; border-radius: 16px; }
     .footer-inner { grid-template-columns: 1fr; gap: 20px; }
     .footer-bottom { font-size: 11px; }
-    .header-inner { height: 52px; }
-    .logo { font-size: 18px; }
+    .header-inner { height: 56px; padding: 0 8px; }
+    .logo { font-size: 17px; }
     .btn-icon { width: 40px; height: 40px; }
   }
 
