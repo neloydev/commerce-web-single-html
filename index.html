@@ -12,7 +12,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
     overflow-x: hidden;
     -webkit-tap-highlight-color: transparent;
   }
@@ -20,7 +20,7 @@
     --bg: #f7f5f0;
     --surface: #ffffff;
     --surface-2: #efeae0;
-    --text: #2a2a2a;
+    --text: #252422;
     --text-muted: #7a766e;
     --border: #d8d3c8;
     --accent: #7a5a3d;
@@ -30,14 +30,14 @@
     --danger-hover: #8c2f24;
     --radius: 16px;
     --radius-lg: 24px;
-    --shadow: 0 24px 48px -14px rgba(0,0,0,0.08);
-    --shadow-sm: 0 6px 18px -6px rgba(0,0,0,0.06);
-    --transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    --shadow: 0 24px 48px -14px rgba(0,0,0,0.07);
+    --shadow-sm: 0 8px 24px -8px rgba(0,0,0,0.05);
+    --transition: 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   /* Utilities */
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
-  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
   /* Buttons */
   button, .btn {
@@ -50,7 +50,7 @@
     border: none;
     border-radius: var(--radius);
     cursor: pointer;
-    transition: transform 140ms ease, opacity 160ms ease, background 160ms ease;
+    transition: transform 140ms ease, opacity 160ms ease, background 160ms ease, border-color 160ms ease;
     text-decoration: none;
     touch-action: manipulation;
   }
@@ -60,26 +60,26 @@
   .btn-primary {
     background: var(--accent);
     color: var(--accent-fg);
-    padding: 12px 20px;
+    padding: 12px 22px;
   }
   .btn-primary:hover { background: var(--accent-hover); }
   .btn-ghost {
     background: transparent;
     color: var(--text);
     border: 1px solid var(--border);
-    padding: 10px 18px;
+    padding: 10px 20px;
   }
-  .btn-ghost:hover { background: var(--surface-2); }
+  .btn-ghost:hover { background: var(--surface-2); border-color: var(--border); }
   .btn-danger {
     background: var(--danger);
     color: var(--accent-fg);
     padding: 10px 16px;
   }
   .btn-danger:hover { background: var(--danger-hover); }
-  .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); }
+  .btn-icon { width: 44px; height: 44px; padding: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; }
   .btn-icon:hover { background: var(--border); }
 
-  /* Inputs & Selects */
+  /* Inputs */
   input, select, textarea {
     font-family: inherit;
     font-size: 15px;
@@ -94,17 +94,17 @@
   input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(122, 90, 61, 0.12);
+    box-shadow: 0 0 0 3px rgba(122, 90, 61, 0.10);
   }
-  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%236e6e6e' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; }
+  select { cursor: pointer; appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%236e6e6e' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 
   /* Header */
   header {
     position: sticky;
     top: 0;
-    z-index: 100;
-    background: rgba(247, 245, 240, 0.82);
-    backdrop-filter: blur(12px);
+    z-index: 120;
+    background: rgba(247, 245, 240, 0.88);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
   }
   .header-inner {
@@ -113,53 +113,66 @@
     justify-content: space-between;
     height: 64px;
   }
-  .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); text-decoration: none; }
+  .logo { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; color: var(--text); text-decoration: none; }
   .logo span { color: var(--accent); }
-  .header-center { display: none; align-items: center; gap: 10px; flex: 1; max-width: 520px; margin: 0 24px; }
+  .header-center { display: none; align-items: center; gap: 10px; flex: 1; max-width: 620px; margin: 0 24px; }
   .search-wrap { position: relative; flex: 1; }
-  .search-wrap input { padding-left: 42px; }
-  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-muted); pointer-events: none; }
-  .header-right { display: flex; align-items: center; gap: 12px; }
+  .search-wrap input { padding-left: 44px; }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-muted); pointer-events: none; }
+  .header-right { display: flex; align-items: center; gap: 10px; }
   .cart-badge {
-    position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; background: var(--danger);
-    color: #fff; font-size: 11px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; background: var(--danger);
+    color: #fff; font-size: 11px; font-weight: 800; border-radius: 50%; display: flex; align-items: center; justify-content: center;
   }
 
-  /* Mobile menu button */
-  .nav-toggle { display: flex; }
+  /* Nav Drawer */
+  #nav-drawer {
+    position: fixed; inset: 0 0 0 auto; width: 100%; max-width: 320px; z-index: 350;
+    background: var(--surface); border-right: 1px solid var(--border);
+    transform: translateX(-100%); transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex; flex-direction: column; box-shadow: var(--shadow);
+  }
+  #nav-drawer.open { transform: translateX(0); }
+  .drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--border); }
+  .drawer-header h3 { font-size: 18px; font-weight: 800; }
+  .drawer-body { flex: 1; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px; }
+  .drawer-group h4 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 12px; }
+  .drawer-group ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .drawer-group a { color: var(--text); text-decoration: none; font-size: 15px; padding: 8px 0; display: block; transition: color 140ms ease; }
+  .drawer-group a:hover { color: var(--accent); padding-left: 6px; }
 
-  /* Hero */
+  /* Hero with 3D */
   .hero {
     position: relative;
-    height: 56vh;
-    min-height: 420px;
+    height: 58vh;
+    min-height: 460px;
     border-radius: var(--radius-lg);
     overflow: hidden;
-    margin: 24px 0;
+    margin: 26px 0 0;
   }
-  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+  #hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; background: #e8e2d6; }
   .hero-glow {
     position: absolute; inset: 0; z-index: 1;
-    background: radial-gradient(60% 60% at 50% 30%, rgba(122, 90, 61, 0.14), transparent 60%);
+    background: radial-gradient(60% 60% at 50% 30%, rgba(122, 90, 61, 0.16), transparent 60%);
   }
-  .hero-content { position: relative; z-index: 4; padding: 48px 16px; max-width: 700px; margin: 0 auto; text-align: center; }
-  .hero-eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 10px; }
-  .hero h1 { font-size: clamp(28px, 6vw, 46px); font-weight: 800; line-height: 1.12; margin-bottom: 14px; letter-spacing: -0.5px; }
-  .hero p { font-size: clamp(15px, 2.2vw, 19px); color: var(--text-muted); margin-bottom: 24px; }
+  .hero-content { position: relative; z-index: 4; padding: 56px 16px; max-width: 720px; margin: 0 auto; text-align: center; }
+  .hero-eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 12px; display: block; }
+  .hero h1 { font-size: clamp(30px, 6vw, 52px); font-weight: 800; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.5px; }
+  .hero p { font-size: clamp(15px, 2.2vw, 20px); color: var(--text-muted); margin-bottom: 26px; }
   .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-  /* Section headers */
-  .section { padding: 24px 0; }
-  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-  .section-title { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+  /* Sections */
+  .section { padding: 34px 0; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; flex-wrap: wrap; gap: 12px; }
+  .section-title { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; }
   .section-sub { font-size: 14px; color: var(--text-muted); }
 
-  /* Categories */
-  .categories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  /* Categories chips */
+  .categories { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; margin-bottom: 4px; }
   .categories::-webkit-scrollbar { display: none; }
   .chip {
     flex: 0 0 auto;
-    padding: 9px 16px;
+    padding: 9px 18px;
     border: 1px solid var(--border);
     border-radius: 999px;
     background: var(--surface);
@@ -171,18 +184,18 @@
     transition: all 160ms ease;
   }
   .chip.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-  .chip:hover:not(.active) { background: var(--surface-2); border-color: var(--border); }
+  .chip:hover:not(.active) { background: var(--surface-2); }
 
   /* Product grid */
   .products-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+    gap: 20px;
   }
   @media (min-width: 640px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 1024px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
 
-  /* 3D Card */
+  /* Product card */
   .card-wrap { perspective: 1000px; }
   .product-card {
     position: relative;
@@ -190,107 +203,152 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     overflow: hidden;
-    height: 430px;
+    height: 460px;
     display: flex;
     flex-direction: column;
-    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
     cursor: pointer;
   }
-  .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-sm); border-color: var(--accent); }
+  .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-sm); border-color: var(--accent); }
   .card-media {
     position: relative;
     width: 100%;
-    height: 250px;
+    height: 270px;
     background: var(--surface-2);
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 700ms ease; }
-  .product-card:hover .card-media img { transform: scale(1.06); }
-  .card-badge {
-    position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.9);
-    color: var(--text); font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+  .card-media img.failed { display: none; }
+  .img-fallback {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #dcd6c8 0%, #c9bfae 100%);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    padding: 20px;
   }
-  .card-body { padding: 16px 16px 4px; flex: 1; display: flex; flex-direction: column; }
-  .card-category { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding: 8px 16px 16px; border-top: 1px solid var(--border); }
+  .card-badge {
+    position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.92);
+    color: var(--text); font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 7px; text-transform: uppercase; letter-spacing: 0.6px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .card-body { padding: 16px 16px 8px; flex: 1; display: flex; flex-direction: column; }
+  .card-category { font-size: 11px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 7px; }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 9px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding: 9px 16px 16px; border-top: 1px solid var(--border); }
   .card-price { font-size: 17px; font-weight: 800; color: var(--text); }
   .card-rating { font-size: 13px; font-weight: 700; color: var(--text-muted); }
+  .card-add {
+    position: absolute; right: 12px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text); cursor: pointer;
+    box-shadow: var(--shadow-sm); transition: transform 140ms ease, background 160ms ease;
+    display: flex; align-items: center; justify-content: center; font-size: 16px; line-height: 1;
+  }
+  .card-add:hover { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); transform: scale(1.1); }
 
   /* Empty state */
-  .empty { text-align: center; padding: 60px 20px; }
+  .empty { text-align: center; padding: 70px 24px; }
   .empty h2 { font-size: 22px; margin-bottom: 8px; }
-  .empty p { color: var(--text-muted); }
+  .empty p { color: var(--text-muted); margin-bottom: 18px; }
 
   /* Toast */
   #toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px);
-    background: var(--text); color: #fff; padding: 12px 18px; border-radius: 10px;
-    font-size: 14px; opacity: 0; transition: transform 220ms ease, opacity 220ms ease; z-index: 200;
-    box-shadow: var(--shadow-sm); pointer-events: none;
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(130px);
+    background: var(--text); color: #fff; padding: 13px 20px; border-radius: 10px;
+    font-size: 14px; opacity: 0; transition: transform 240ms ease, opacity 240ms ease; z-index: 500;
+    box-shadow: var(--shadow); pointer-events: none; white-space: nowrap;
   }
   #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
   /* Cart Drawer */
   #cart-drawer {
-    position: fixed; inset: 0 0 0 auto; width: 100%; max-width: 420px; z-index: 300;
+    position: fixed; inset: 0 0 0 auto; width: 100%; max-width: 440px; z-index: 550;
     background: var(--surface); border-left: 1px solid var(--border);
-    transform: translateX(100%); transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateX(100%); transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
     display: flex; flex-direction: column; box-shadow: var(--shadow);
   }
   #cart-drawer.open { transform: translateX(0); }
   .cart-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--border); }
-  .cart-header h3 { font-size: 18px; font-weight: 800; }
-  .cart-body { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-header h3 { font-size: 19px; font-weight: 800; }
+  .cart-body { flex: 1; overflow-y: auto; padding: 18px 24px; }
   .cart-item {
-    display: flex; gap: 12px; align-items: center; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    display: flex; gap: 14px; align-items: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
   }
-  .cart-item img { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; background: var(--surface-2); }
-  .cart-item-info { flex: 1; }
-  .cart-item-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; display: block; }
-  .cart-item-price { font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 6px; }
+  .cart-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .cart-item .card-media { width: 72px; height: 72px; border-radius: 10px; flex-shrink: 0; background: var(--surface-2); overflow: hidden; }
+  .cart-item .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cart-item-info { flex: 1; min-width: 0; }
+  .cart-item-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; display: block; line-height: 1.3; }
+  .cart-item-price { font-size: 13px; color: var(--text-muted); display: block; margin-bottom: 8px; }
   .cart-qty { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-  .qty-btn { width: 28px; height: 28px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; line-height: 1; }
+  .qty-btn { width: 30px; height: 30px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 17px; line-height: 1; }
   .qty-btn:hover { background: var(--surface-2); }
-  .cart-footer { padding: 20px 24px; border-top: 1px solid var(--border); background: var(--surface); flex-shrink: 0; }
-  .cart-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; margin-bottom: 14px; }
-  .cart-empty { text-align: center; padding: 40px 20px; color: var(--text-muted); }
-  .cart-empty p { margin-bottom: 16px; }
-  .overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 250; opacity: 0; pointer-events: none; transition: opacity 250ms ease; backdrop-filter: blur(2px);
-  }
-  .overlay.visible { opacity: 1; pointer-events: auto; }
+  .cart-remove { color: var(--danger); font-size: 13px; font-weight: 700; background: none; border: none; padding: 6px; cursor: pointer; margin-left: auto; }
+  .cart-remove:hover { text-decoration: underline; }
+  .cart-empty { text-align: center; padding: 46px 24px; color: var(--text-muted); }
+  .cart-empty p { margin-bottom: 16px; font-size: 16px; }
+  .cart-footer { padding: 22px 24px; border-top: 1px solid var(--border); background: var(--surface); flex-shrink: 0; }
+  .cart-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .cart-promo { display: flex; gap: 8px; margin-bottom: 16px; }
+  .cart-promo input { flex: 1; }
+  .cart-footer .btn-primary { width: 100%; padding: 14px; }
 
   /* Product Modal */
   #product-modal {
-    position: fixed; inset: 0; z-index: 400; display: none; flex-direction: column; background: var(--surface);
+    position: fixed; inset: 0; z-index: 600; display: none; flex-direction: column; background: var(--surface);
   }
   #product-modal.open { display: flex; }
   .modal-close-bar { display: flex; justify-content: flex-end; padding: 14px 18px; flex-shrink: 0; border-bottom: 1px solid var(--border); }
-  .modal-body { flex: 1; overflow-y: auto; padding: 24px 18px; display: grid; gap: 24px; }
+  .modal-body { flex: 1; overflow-y: auto; padding: 0; display: grid; gap: 0; }
   @media (min-width: 768px) { .modal-body { grid-template-columns: 1fr 1fr; padding: 32px; } }
-  .modal-media { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); height: 320px; background: var(--surface-2); }
+  .modal-media { border-radius: 0; overflow: hidden; border: none; height: 360px; background: var(--surface-2); position: relative; }
   .modal-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .modal-info h2 { font-size: 26px; font-weight: 800; margin-bottom: 8px; line-height: 1.25; }
-  .modal-category { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: block; }
-  .modal-price { font-size: 24px; font-weight: 800; margin-bottom: 16px; }
-  .modal-desc { font-size: 15px; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
-  .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .modal-actions .btn-primary { flex: 1; min-width: 0; padding: 14px; }
-  .modal-footer-bar { padding: 18px; border-top: 1px solid var(--border); flex-shrink: 0; text-align: center; font-size: 13px; color: var(--text-muted); }
+  .modal-thumbs { display: flex; gap: 8px; padding: 12px 18px; border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
+  .modal-thumbs::-webkit-scrollbar { display: none; }
+  .thumb { width: 72px; height: 72px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; overflow: hidden; background: var(--surface-2); flex-shrink: 0; }
+  .thumb.active { border-color: var(--accent); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .modal-info { padding: 28px 18px; display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 768px) { .modal-info { padding: 0 24px; } }
+  .modal-category { font-size: 12px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); }
+  .modal-info h2 { font-size: 27px; font-weight: 800; line-height: 1.2; }
+  .modal-price { font-size: 26px; font-weight: 800; margin-top: 4px; }
+  .modal-desc { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+  .modal-qty { display: flex; align-items: center; gap: 12px; }
+  .modal-qty label { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .qty-input { width: 64px; height: 42px; border: 1px solid var(--border); border-radius: 10px; text-align: center; font-size: 15px; font-weight: 700; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 6px; }
+  .modal-actions .btn-primary { flex: 1; padding: 14px; }
+  .modal-footer-bar { padding: 20px 18px; border-top: 1px solid var(--border); flex-shrink: 0; text-align: center; font-size: 13px; color: var(--text-muted); }
+
+  /* Newsletter */
+  .newsletter {
+    background: var(--surface-2); border-radius: var(--radius-lg); padding: 40px 20px; text-align: center; margin-top: 34px;
+  }
+  .newsletter h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .newsletter p { color: var(--text-muted); margin-bottom: 18px; font-size: 14px; }
+  .newsletter form { display: flex; gap: 10px; flex-direction: column; align-items: center; max-width: 420px; margin: 0 auto; }
+  @media (min-width: 640px) { .newsletter form { flex-direction: row; justify-content: center; } }
+  .newsletter input[type="email"] { flex: 1; max-width: 320px; padding: 12px 18px; border-radius: 12px; }
 
   /* Footer */
-  footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 36px 0 60px; }
-  .footer-inner { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 40px 0 70px; }
+  .footer-inner { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px; }
   @media (min-width: 768px) { .footer-inner { grid-template-columns: 2fr 1fr 1fr; } }
-  .footer-brand { font-size: 18px; font-weight: 800; }
+  .footer-brand { font-size: 19px; font-weight: 800; }
   .footer-brand span { color: var(--accent); }
-  .footer-desc { font-size: 14px; color: var(--text-muted); margin-top: 8px; line-height: 1.6; max-width: 260px; }
-  .footer-col h4 { font-size: 14px; font-weight: 800; margin-bottom: 14px; letter-spacing: 0.5px; }
+  .footer-desc { font-size: 14px; color: var(--text-muted); margin-top: 10px; line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-size: 14px; font-weight: 800; margin-bottom: 14px; letter-spacing: 0.6px; }
   .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .footer-col a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 140ms ease; }
   .footer-col a:hover { color: var(--accent); }
-  .footer-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); text-align: center; }
+  .footer-bottom { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-muted); text-align: center; }
 
   /* Scrollbar */
   ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -298,9 +356,15 @@
   ::-webkit-scrollbar-thumb { background: #c9c4b8; border-radius: 4px; }
   ::-webkit-scrollbar-thumb:hover { background: #b9b3a6; }
 
+  /* Overlay */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 300; opacity: 0; pointer-events: none; transition: opacity 250ms ease; backdrop-filter: blur(3px);
+  }
+  .overlay.visible { opacity: 1; pointer-events: auto; }
+
   @media (max-width: 640px) {
     .header-center { display: none; }
-    .hero { min-height: 340px; }
+    .hero { min-height: 380px; }
     .footer-inner { grid-template-columns: 1fr; }
   }
 </style>
@@ -327,7 +391,7 @@
       </div>
 
       <div class="header-right">
-        <button class="nav-toggle btn-icon" aria-label="Open menu" onclick="toggleMenu()">
+        <button class="nav-toggle btn-icon" aria-label="Open menu" onclick="toggleNavDrawer()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
         <button class="btn-icon" aria-label="View cart" onclick="openCart()">
@@ -338,12 +402,51 @@
     </div>
   </header>
 
-  <!-- Hero with 3D canvas -->
+  <!-- Nav Drawer -->
+  <div id="nav-drawer">
+    <div class="drawer-header">
+      <h3>Menu</h3>
+      <button class="btn-icon" aria-label="Close menu" onclick="closeNavDrawer()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-group">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#" onclick="filterBy('all'); closeNavDrawer();">All products</a></li>
+          <li><a href="#" onclick="filterBy('Footwear'); closeNavDrawer();">Footwear</a></li>
+          <li><a href="#" onclick="filterBy('Tech'); closeNavDrawer();">Tech</a></li>
+          <li><a href="#" onclick="filterBy('Accessories'); closeNavDrawer();">Accessories</a></li>
+          <li><a href="#" onclick="filterBy('Home'); closeNavDrawer();">Home</a></li>
+        </ul>
+      </div>
+      <div class="drawer-group">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help center</a></li>
+          <li><a href="#">Shipping &amp; returns</a></li>
+          <li><a href="#">Terms of service</a></li>
+          <li><a href="#">Privacy policy</a></li>
+        </ul>
+      </div>
+      <div class="drawer-group">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="#">Orders</a></li>
+          <li><a href="#">Wishlist</a></li>
+          <li><a href="#">Profile</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
   <section class="hero">
     <canvas id="hero-canvas"></canvas>
     <div class="hero-glow"></div>
     <div class="hero-content">
-      <div class="hero-eyebrow">New Collection</div>
+      <span class="hero-eyebrow">New Collection</span>
       <h1>Objects designed for daily life</h1>
       <p>Considered materials, quiet details, and forms that endure. Shop the seasonal edit.</p>
       <div class="hero-actions">
@@ -364,9 +467,23 @@
   <section class="section" id="productsSection">
     <div class="container">
       <div class="section-header">
-        <div><h2 class="section-title">Featured</h2><p class="section-sub">Items ready to ship</p></div>
+        <div><h2 class="section-title">Featured</h2><p class="section-sub">Ready to ship</p></div>
       </div>
       <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter">
+        <h3>Join the studio</h3>
+        <p>Get early access to new objects and studio notes.</p>
+        <form onsubmit="return false">
+          <input type="email" placeholder="email address" required>
+          <button class="btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -401,7 +518,7 @@
   </footer>
 
   <!-- Overlay -->
-  <div class="overlay" id="overlay" onclick="closeAll()"></div>
+  <div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
 
   <!-- Cart Drawer -->
   <div id="cart-drawer">
@@ -412,9 +529,13 @@
       </button>
     </div>
     <div class="cart-body" id="cartBody">
-      <div class="cart-empty"><p>Your cart is empty.</p></div>
+      <div class="cart-empty"><p>Your cart is empty.</p><button class="btn-ghost" onclick="closeCart()">Continue shopping</button></div>
     </div>
     <div class="cart-footer">
+      <div class="cart-promo">
+        <input type="text" id="promoInput" placeholder="Promo code">
+        <button class="btn-ghost" onclick="applyPromo()">Apply</button>
+      </div>
       <div class="cart-total">
         <span>Total</span>
         <span id="cartTotal">$0.00</span>
@@ -445,106 +566,116 @@
     {
       id: 1, title: "Cedar Trail Sneaker", category: "Footwear", price: 148.00,
       rating: "4.5",
-      image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80&auto=format&fit=crop",
+      images: [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1608232692484-705a1a27e2ba?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1595950653106-6c9eb6644d1f?w=900&q=80&auto=format&fit=crop"
+      ],
       desc: "Upper-grain leather with a crepe rubber sole. Built for city streets and weekend trails alike."
     },
     {
       id: 2, title: "Studio Desk Lamp", category: "Home", price: 92.00,
       rating: "4.7",
-      image: "https://images.unsplash.com/photo-1507473885765-e2ed079f039c?w=800&q=80&auto=format&fit=crop",
+      images: [
+        "https://images.unsplash.com/photo-1507473885765-e2ed079f039c?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1513504962860-c7b77e87ee80?w=900&q=80&auto=format&fit=crop"
+      ],
       desc: "Brushed aluminum body with a warm LED diffuser. Adjustable arm for focused task light."
     },
     {
       id: 3, title: "Field Watch", category: "Accessories", price: 210.00,
       rating: "4.6",
-      image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80&auto=format&fit=crop",
+      images: [
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1524592094714-0f166189fb6e?w=900&q=80&auto=format&fit=crop"
+      ],
       desc: "Stainless steel case with a black sunray dial. Water-resistant to 100 meters."
     },
     {
       id: 4, title: "Analog Camera", category: "Tech", price: 340.00,
       rating: "4.8",
-      image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&q=80&auto=format&fit=crop",
+      images: [
+        "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1516035069371-29a1b2440326?w=900&q=80&auto=format&fit=crop"
+      ],
       desc: "35mm rangefinder with a coupled light meter. Includes leather carrying case."
     },
     {
       id: 5, title: "Over-Ear Headphones", category: "Tech", price: 275.00,
       rating: "4.4",
-      image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80&auto=format&fit=crop",
+      images: [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1583394838336-acd677ed6f52?w=900&q=80&auto=format&fit=crop"
+      ],
       desc: "Active noise cancellation with lambskin ear pads. 30-hour battery life."
     },
     {
       id: 6, title: "Leather Tote", category: "Accessories", price: 185.00,
       rating: "4.9",
-      image: "https://images.unsplash.com/photo-1591461724136-38990e0fbfa3?w=800&q=80&auto=format&fit=crop",
+      images: [
+        "https://images.unsplash.com/photo-1591461724136-38990e0fbfa3?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=900&q=80&auto=format&fit=crop"
+      ],
       desc: "Full-grain vegetable-tanned leather. Cotton canvas lining with internal slip pocket."
     },
     {
       id: 7, title: "Wool Throw Blanket", category: "Home", price: 118.00,
       rating: "4.5",
-      image: "https://images.unsplash.com/photo-1609291893365-9841228ae82e?w=800&q=80&auto=format&fit=crop",
+      images: [
+        "https://images.unsplash.com/photo-1609291893365-9841228ae82e?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1587214231771-17c7f9e1b214?w=900&q=80&auto=format&fit=crop"
+      ],
       desc: "Merino wool woven in a herringbone pattern. Soft weight for sofa or bed."
     },
     {
       id: 8, title: "Ceramic Mug Set", category: "Home", price: 48.00,
       rating: "4.6",
-      image: "https://images.unsplash.com/photo-1514371028765-a2c7e0f0c4bf?w=800&q=80&auto=format&fit=crop",
+      images: [
+        "https://images.unsplash.com/photo-1514371028765-a2c7e0f0c4bf?w=900&q=80&auto=format&fit=crop",
+        "https://images.unsplash.com/photo-1572566812037-6de6623c0e18?w=900&q=80&auto=format&fit=crop"
+      ],
       desc: "Stoneware mugs with a matte glaze. Dishwasher and microwave safe. Set of two."
     }
   ];
+
+  const categories = ['all', 'Footwear', 'Tech', 'Accessories', 'Home'];
 
   /* ========== State ========== */
   let cart = JSON.parse(localStorage.getItem('lumen_cart') || '[]');
   let currentCategory = 'all';
   let searchQuery = '';
+  let selectedProductImage = 0;
 
-  const categories = ['all', 'Footwear', 'Tech', 'Accessories', 'Home'];
+  /* ========== Helpers ========== */
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
 
-  /* ========== 3D Hero (Three.js) ========== */
-  function initHero3D() {
-    try {
-      const canvas = document.getElementById('hero-canvas');
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
-      camera.position.z = 4;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
 
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  function handleImgError(img) {
+    img.classList.add('failed');
+    const fallback = img.parentElement.querySelector('.img-fallback');
+    if (fallback) fallback.style.display = 'flex';
+  }
 
-      // Ambient + directional light
-      const ambient = new THREE.AmbientLight(0xffffff, 0.6);
-      scene.add(ambient);
-      const dir = new THREE.DirectionalLight(0xffffff, 0.8);
-      dir.position.set(3, 5, 4);
-      scene.add(dir);
+  function saveCart() {
+    localStorage.setItem('lumen_cart', JSON.stringify(cart));
+    updateCartBadge();
+  }
 
-      // Torus knot geometry as abstract 3D brand object
-      const geometry = new THREE.TorusKnotGeometry(0.7, 0.28, 100, 16);
-      const material = new THREE.MeshStandardMaterial({ color: 0x7a5a3d, metalness: 0.4, roughness: 0.3 });
-      const knot = new THREE.Mesh(geometry, material);
-      scene.add(knot);
-
-      const clock = new THREE.Clock();
-      function animate() {
-        requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
-        knot.rotation.x = t * 0.4;
-        knot.rotation.y = t * 0.6;
-        knot.rotation.z = t * 0.2;
-        renderer.render(scene, camera);
-      }
-      animate();
-
-      window.addEventListener('resize', () => {
-        camera.aspect = canvas.clientWidth / canvas.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
-      });
-    } catch (err) {
-      console.warn('Three.js unavailable, hero will show fallback styling', err);
-      document.getElementById('hero-canvas').style.display = 'none';
-      document.querySelector('.hero-glow').style.opacity = 0.4;
-    }
+  function updateCartBadge() {
+    const badge = document.getElementById('cartBadge');
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    badge.textContent = count;
+    badge.style.display = count > 0 ? 'flex' : 'none';
   }
 
   /* ========== Rendering ========== */
@@ -554,6 +685,9 @@
       const active = cat === currentCategory ? 'active' : '';
       return `<button class="chip ${active}" onclick="filterBy('${cat}')">${escapeHtml(cat)}</button>`;
     }).join('');
+    // sync select
+    const sel = document.getElementById('categoryFilter');
+    if (sel) sel.value = currentCategory;
   }
 
   function getFilteredProducts() {
@@ -569,14 +703,15 @@
     const grid = document.getElementById('productsGrid');
     const items = getFilteredProducts();
     if (items.length === 0) {
-      grid.innerHTML = `<div class="empty"><h2>No results</h2><p>Try adjusting your search or category filter.</p></div>`;
+      grid.innerHTML = `<div class="empty"><h2>No results</h2><p>Try adjusting your search or category filter.</p><button class="btn-ghost" onclick="filterBy('all'); document.getElementById('searchInput').value=''; renderProducts();">Clear filters</button></div>`;
       return;
     }
     grid.innerHTML = items.map(p => `
       <article class="card-wrap">
         <div class="product-card" onclick="openProduct(${p.id})">
           <div class="card-media">
-            <img src="${p.image}" alt="${escapeHtml(p.title)}" loading="lazy">
+            <img src="${p.images[0]}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="handleImgError(this)">
+            <div class="img-fallback">${escapeHtml(p.category)}</div>
             <span class="card-badge">${escapeHtml(p.category)}</span>
           </div>
           <div class="card-body">
@@ -587,6 +722,7 @@
             <div class="card-price">$${p.price.toFixed(2)}</div>
             <div class="card-rating">${p.rating} / 5</div>
           </div>
+          <button class="card-add" onclick="event.stopPropagation(); addToCart(${p.id}); showToast('Added to cart');">+</button>
         </div>
       </article>
     `).join('');
@@ -609,31 +745,19 @@
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
-    const rotateX = ((y - centerY) / centerY) * -5; // deg
+    const rotateX = ((y - centerY) / centerY) * -5;
     const rotateY = ((x - centerX) / centerX) * 5;
-    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
     card.style.transition = 'none';
   }
 
   function resetTilt(e) {
     const card = e.currentTarget;
-    card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) translateY(-6px)`;
-    card.style.transition = 'transform 220ms ease';
+    card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) translateY(-8px)`;
+    card.style.transition = 'transform 240ms ease';
   }
 
   /* ========== Cart ========== */
-  function saveCart() {
-    localStorage.setItem('lumen_cart', JSON.stringify(cart));
-    updateCartBadge();
-  }
-
-  function updateCartBadge() {
-    const badge = document.getElementById('cartBadge');
-    const count = cart.reduce((sum, item) => sum + item.qty, 0);
-    badge.textContent = count;
-    badge.style.display = count > 0 ? 'flex' : 'none';
-  }
-
   function addToCart(id) {
     const product = products.find(p => p.id === id);
     if (!product) return;
@@ -650,7 +774,6 @@
 
   function renderCart() {
     const body = document.getElementById('cartBody');
-    const empty = document.querySelector('.cart-empty');
     if (cart.length === 0) {
       body.innerHTML = `<div class="cart-empty"><p>Your cart is empty.</p><button class="btn-ghost" onclick="closeCart()">Continue shopping</button></div>`;
       document.getElementById('cartTotal').textContent = '$0.00';
@@ -661,7 +784,10 @@
       if (!p) return '';
       return `
         <div class="cart-item">
-          <img src="${p.image}" alt="${escapeHtml(p.title)}">
+          <div class="card-media">
+            <img src="${p.images[0]}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="handleImgError(this)">
+            <div class="img-fallback" style="display:none;">${escapeHtml(p.category)}</div>
+          </div>
           <div class="cart-item-info">
             <span class="cart-item-title">${escapeHtml(p.title)}</span>
             <span class="cart-item-price">$${p.price.toFixed(2)}</span>
@@ -671,6 +797,7 @@
               <button class="qty-btn" onclick="changeQty(${p.id}, 1)">&#43;</button>
             </div>
           </div>
+          <button class="cart-remove" onclick="removeFromCart(${p.id})">Remove</button>
         </div>
       `;
     }).join('');
@@ -685,9 +812,15 @@
     const item = cart.find(i => i.id === id);
     if (!item) return;
     item.qty += delta;
-    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    if (item.qty <= 0) removeFromCart(id);
+    else { saveCart(); renderCart(); }
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
     saveCart();
     renderCart();
+    renderProducts();
   }
 
   function openCart() {
@@ -701,29 +834,54 @@
     document.getElementById('overlay').classList.remove('visible');
   }
 
+  function applyPromo() {
+    const input = document.getElementById('promoInput');
+    const code = input.value.trim().toUpperCase();
+    if (code === 'LUMEN10') {
+      showToast('Promo code LUMEN10 applied');
+      input.value = '';
+    } else if (code) {
+      showToast('Invalid promo code');
+    }
+  }
+
   function checkout() {
     if (cart.length === 0) {
       showToast('Your cart is empty.');
       return;
     }
-    alert('Proceeding to checkout with ' + cart.reduce((s, i) => s + i.qty, 0) + ' item(s). Total: $' + cart.reduce((s, i) => { const p = products.find(pr => pr.id === i.id); return s + (p ? p.price * i.qty : 0); }, 0).toFixed(2));
+    const total = cart.reduce((s, i) => { const p = products.find(pr => pr.id === i.id); return s + (p ? p.price * i.qty : 0); }, 0);
+    alert('Proceeding to checkout with ' + cart.reduce((s, i) => s + i.qty, 0) + ' item(s). Total: $' + total.toFixed(2));
   }
 
   /* ========== Product Modal ========== */
   function openProduct(id) {
     const p = products.find(pr => pr.id === id);
     if (!p) return;
+    selectedProductImage = 0;
     document.getElementById('modalBody').innerHTML = `
       <div class="modal-media">
-        <img src="${p.image}" alt="${escapeHtml(p.title)}" loading="lazy">
+        <img id="modalMainImg" src="${p.images[0]}" alt="${escapeHtml(p.title)}" onerror="handleImgError(this)">
+        <div id="modalFallback" class="img-fallback" style="display:none;">${escapeHtml(p.category)}</div>
       </div>
-      <div>
+      <div class="modal-thumbs">
+        ${p.images.map((img, i) => `
+          <div class="thumb ${i === 0 ? 'active' : ''}" onclick="setModalThumb(${i}, '${img}', '${escapeHtml(p.title)}')">
+            <img src="${img}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="handleImgError(this)">
+          </div>
+        `).join('')}
+      </div>
+      <div class="modal-info">
         <span class="modal-category">${escapeHtml(p.category)}</span>
         <h2>${escapeHtml(p.title)}</h2>
         <div class="modal-price">$${p.price.toFixed(2)}</div>
         <p class="modal-desc">${escapeHtml(p.desc)}</p>
+        <div class="modal-qty">
+          <label for="modalQty">Qty</label>
+          <input type="number" id="modalQty" min="1" max="10" value="1" class="qty-input">
+        </div>
         <div class="modal-actions">
-          <button class="btn-primary" onclick="addToCart(${p.id}); closeProductModal();">Add to cart</button>
+          <button class="btn-primary" onclick="addModalToCart(${p.id})">Add to cart</button>
           <button class="btn-ghost" onclick="closeProductModal()">Close</button>
         </div>
       </div>
@@ -733,30 +891,62 @@
     document.getElementById('overlay').classList.add('visible');
   }
 
+  function setModalThumb(index, src, alt) {
+    selectedProductImage = index;
+    const img = document.getElementById('modalMainImg');
+    const fb = document.getElementById('modalFallback');
+    img.src = src;
+    img.alt = alt;
+    img.onerror = function(){ handleImgError(this); };
+    document.querySelectorAll('.thumb').forEach((t, i) => t.classList.toggle('active', i === index));
+  }
+
+  function addModalToCart(id) {
+    const qtyInput = document.getElementById('modalQty');
+    const qty = Math.max(1, parseInt(qtyInput.value) || 1);
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      cart.push({ id, qty });
+    }
+    saveCart();
+    renderProducts();
+    showToast(`Added ${qty} x "${product.title}" to cart`);
+    closeProductModal();
+  }
+
   function closeProductModal() {
     document.getElementById('product-modal').classList.remove('open');
     document.getElementById('overlay').classList.remove('visible');
   }
 
-  /* ========== Helpers ========== */
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    toast.textContent = msg;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 2200);
+  /* ========== Nav Drawer ========== */
+  function toggleNavDrawer() {
+    const drawer = document.getElementById('nav-drawer');
+    const open = drawer.classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('visible', open);
   }
 
-  function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+  function closeNavDrawer() {
+    document.getElementById('nav-drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('visible');
   }
 
+  function closeAllDrawers() {
+    closeCart();
+    closeProductModal();
+    closeNavDrawer();
+  }
+
+  /* ========== Global handlers ========== */
   function filterBy(cat) {
     currentCategory = cat;
     renderCategories();
     renderProducts();
-    closeMenu();
+    closeNavDrawer();
   }
 
   function searchHandler() {
@@ -773,34 +963,50 @@
     return false;
   }
 
-  let menuOpen = false;
-  function toggleMenu() {
-    menuOpen = !menuOpen;
-    const center = document.querySelector('.header-center');
-    center.style.display = menuOpen ? 'flex' : 'none';
-    center.style.flexDirection = 'column';
-    center.style.position = 'absolute';
-    center.style.top = '64px';
-    center.style.left = '0';
-    center.style.right = '0';
-    center.style.background = 'rgba(247,245,240,0.95)';
-    center.style.padding = '16px';
-    center.style.borderBottom = '1px solid var(--border)';
-    center.style.gap = '12px';
-    if (menuOpen) document.getElementById('overlay').classList.add('visible');
-    else document.getElementById('overlay').classList.remove('visible');
-  }
+  /* ========== 3D Hero (Three.js) ========== */
+  function initHero3D() {
+    try {
+      const canvas = document.getElementById('hero-canvas');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.z = 4.5;
 
-  function closeMenu() {
-    menuOpen = false;
-    document.querySelector('.header-center').style.display = 'none';
-    document.getElementById('overlay').classList.remove('visible');
-  }
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  function closeAll() {
-    closeCart();
-    closeProductModal();
-    closeMenu();
+      const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+      scene.add(ambient);
+      const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+      dir.position.set(3, 6, 5);
+      scene.add(dir);
+
+      const geometry = new THREE.TorusKnotGeometry(0.75, 0.3, 120, 18);
+      const material = new THREE.MeshStandardMaterial({ color: 0x7a5a3d, metalness: 0.5, roughness: 0.25 });
+      const knot = new THREE.Mesh(geometry, material);
+      scene.add(knot);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        knot.rotation.x = t * 0.35;
+        knot.rotation.y = t * 0.55;
+        knot.rotation.z = t * 0.25;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = canvas.clientWidth / canvas.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      });
+    } catch (err) {
+      console.warn('Three.js unavailable', err);
+      document.getElementById('hero-canvas').style.display = 'none';
+      document.querySelector('.hero-glow').style.opacity = 0.35;
+    }
   }
 
   /* ========== Init ========== */
